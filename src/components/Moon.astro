@@ -1,0 +1,55 @@
+<div id="sky-moon-layer" aria-hidden="true" class="fixed inset-0 z-[6] pointer-events-none overflow-hidden">
+  <svg id="sky-moon-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="moon-halo">
+        <stop stop-color="#ff493b" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ff493b" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="lunar-hatch" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+        <path stroke="#19191c" stroke-width="1.8" d="M0 0V5"/>
+      </pattern>
+      <pattern id="lunar-stipple" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle r=".8" cx="2" cy="2" fill="#1a181a"/>
+      </pattern>
+      <g id="crater">
+        <path fill="#c0b9ad" d="M-11 1C-9 -9 6 -13 10 -4C14 6 1 11 -6 10Q-13 9 -11 1"/>
+        <path d="M-10 5C-12 -6 2 -12 9 -6Q-3 -8 -10 5M-4 9Q4 10 10 3Q6 11 -4 9" fill="#1a181a"/>
+      </g>
+    </defs>
+    <g id="sky-moon-group">
+      <circle id="sky-moon-halo" r="160" fill="url(#moon-halo)" opacity=".85"/>
+      <g transform="rotate(-12)" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#ff493e">
+          <path d="M-143 56C-170 17 140 -61 144 -20" stroke-width="2.8"/>
+          <path d="M-139 43Q-140 27 -66 3M75 -31Q151 -45 149 -19" stroke-width="1.6"/>
+        </g>
+        <path d="M-88 2C-91 -50 -47 -91 4 -88C52 -88 89 -46 88 2C89 52 43 90 -3 88C-51 88 -86 52 -88 2Z" fill="#f6efdf" stroke="#141417" stroke-width="4"/>
+        <path d="M40 -79C112 -25 57 90 -42 70C48 115 142 -9 40 -79" fill="#19181b"/>
+        <path d="M26 -84C108 -32 45 98 -63 57C22 128 149 -15 26 -84" fill="url(#lunar-hatch)"/>
+        <path d="M-87 8C-87 -50 -38 -94 11 -87Q-53 -71 -50 -25Q-79 -21 -73 28Z" fill="url(#lunar-stipple)" opacity=".52"/>
+        <path d="M-91 23C-107 -48 -42 -110 29 -90M51 -79Q97 -50 93 8M-73 57Q-48 92 0 93" fill="none" stroke="#f6efdf" stroke-width="1.6"/>
+        <use href="#crater" transform="translate(-48 -49) rotate(-32) scale(1.2 .8)"/>
+        <use href="#crater" transform="translate(-22 -66) scale(.5)"/>
+        <use href="#crater" transform="translate(33 -58) rotate(26) scale(.86 .58)"/>
+        <use href="#crater" transform="translate(66 4) rotate(-72) scale(1 .58)"/>
+        <use href="#crater" transform="translate(-71 7) rotate(70) scale(.7 .4)"/>
+        <use href="#crater" transform="translate(-34 61) rotate(22) scale(.77 .5)"/>
+        <use href="#crater" transform="translate(-50 52) scale(.36)"/>
+        <g fill="#141417" stroke="#141417">
+          <!-- A crooked, saw-toothed grin -->
+          <path d="M-57 8Q-6 35 48 4C27 64 -31 71 -57 8Z" stroke-width="4"/>
+          <path d="M-50 15L-36 31L-35 21L-21 37L-16 24L-5 38L1 23L10 34L17 20L22 29L38 12Q-7 34 -50 15" fill="#f8f1e4" stroke="none"/>
+          <path d="M-27 43L-26 36L-17 46L-11 39L-4 47L4 39L8 44L20 34L18 41Q-3 55 -27 43" fill="#f8f1e4" stroke="none"/>
+          <path d="M-62 15Q-62 5 -52 5M43 0Q51 -1 53 8" stroke-width="3" fill="none"/>
+          <g class="lunar-eyes" stroke-width="4">
+            <path d="M-55 -33Q-36 -17 -12 -10C-27 9 -53 -2 -55 -33ZM44 -36Q30 -19 -1 -9C22 7 42 -9 44 -36Z"/>
+            <path d="M-50 -39L-26 -21M34 -36L13 -19" stroke-width="2"/>
+            <path fill="#ff463b" stroke="none" d="M-36 -17L-25 -12L-31 -6ZM22 -19L18 -8L12 -14Z"/>
+          </g>
+        </g>
+        <path d="M-144 51C-140 104 142 38 143 -22C162 40 -154 116 -144 51Z" fill="#ff493e"/>
+        <path d="M-135 72Q-85 90 -3 66M51 49Q120 22 137 6" fill="none" stroke="#ff493e" stroke-width="1.8"/>
+      </g>
+    </g>
+  </svg>
+</div>

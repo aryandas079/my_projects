@@ -1,0 +1,93 @@
+    <button
+      id="audio-toggle"
+      type="button"
+      aria-label="Enable sound effects"
+      aria-pressed="false"
+      title="Toggle sound"
+      class="fixed top-5 right-6 z-[30] flex items-center justify-center w-9 h-9 rounded-full bg-[#262529]/70 hover:bg-[#262529] border border-[#f5f3f0]/25 hover:border-[#f5f3f0]/60 text-[#f5f3f0] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#262529]"
+    >
+      <!-- Muted icon (default until user clicks) -->
+      <svg
+        id="icon-sound-off"
+        class="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+      <!-- Active icon -->
+      <svg
+        id="icon-sound-on"
+        class="w-4 h-4 hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
+
+<script>
+  import { siteAudio } from '../scripts/spaceAudio';
+  const button = document.getElementById('audio-toggle')!;
+  const preference = 'aryandas-sound';
+  const sync = () => {
+    const enabled = siteAudio.isEnabled();
+    button.setAttribute('aria-pressed', String(enabled));
+    button.setAttribute('aria-label', enabled ? 'Mute sound effects' : 'Enable sound effects');
+    document.getElementById('icon-sound-off')?.classList.toggle('hidden', enabled);
+    document.getElementById('icon-sound-on')?.classList.toggle('hidden', !enabled);
+  };
+  const restore = () => {
+    try {
+      if ((sessionStorage.getItem(preference) === 'on') !== siteAudio.isEnabled()) siteAudio.toggle();
+    } catch { /* Storage is optional. */ }
+    sync();
+  };
+  restore();
+  window.addEventListener('pageshow', restore);
+  button.addEventListener('click', () => {
+    const enabled = siteAudio.toggle();
+    try { sessionStorage.setItem(preference, enabled ? 'on' : 'off'); } catch {}
+    sync();
+    if (enabled) siteAudio.play('click');
+  });
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target.closest('button, a, summary') : null;
+    if (!target || target === button || target.id === 'flip-project') return;
+    if (target.closest('#galaxy-stars')) siteAudio.play('open');
+    else if (target.id === 'repo-modal-close') siteAudio.play('close');
+    else if (target.id === 'scroll-cue') siteAudio.play('lock');
+    else if (target.closest('#view-tabs')) siteAudio.play('switch');
+    else if (target.matches('summary')) siteAudio.play(target.closest('details[open]') ? 'close' : 'open');
+    else if (target.matches('a[title]') && target.closest('.project-actions')) siteAudio.play('catch');
+    else if (target.matches('a[href^="#"]')) siteAudio.play('slide');
+    else siteAudio.play('click');
+  }, true);
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+    const control = event.target.closest('button:enabled, a[href], summary');
+    if (!control || control === button || (event.relatedTarget instanceof Node && control.contains(event.relatedTarget))) return;
+    siteAudio.play('hover');
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.id === 'repo-modal') siteAudio.play('close');
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.querySelector('#repo-modal:not(.hidden)')) siteAudio.play('close');
+  });
+</script>

@@ -1,0 +1,80 @@
+---
+import Terrain from './Terrain.astro';
+import NightSky from './NightSky.astro';
+---
+<div id="launchpad-layer" aria-hidden="true" class="fixed inset-0 z-[5] pointer-events-none overflow-hidden">
+  <div id="lp-sky-rect" class="absolute inset-0"></div>
+  <NightSky/>
+  <svg id="launchpad-svg" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" fill="#161619" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <radialGradient id="ignitionGlow">
+        <stop stop-color="#ffefe4" stop-opacity=".84" />
+        <stop offset=".4" stop-color="#ff4d42" stop-opacity=".55" />
+        <stop offset="1" stop-color="#ff4d42" stop-opacity="0" />
+      </radialGradient>
+      <pattern id="hazard" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-31)">
+        <rect width="12" height="24" fill="#ee493e"/>
+      </pattern>
+      <pattern id="ladder" width="15" height="10" patternUnits="userSpaceOnUse">
+        <path stroke="#aaa49b" stroke-width="2" d="M0 1H15"/>
+      </pattern>
+      <g id="bay" stroke="#e2dcd1">
+        <path d="M520 0L643 84H628L519 10ZM647 0L528 84H517L635 0Z" stroke-width="2.2" fill="#4a4849"/>
+        <path d="M521 3L635 81M525 81L642 1" stroke-width="1.3"/>
+        <path d="M507 -4L658 -6L660 5L507 6Z" stroke-width="2"/>
+        <path d="M509 0L654 -2M526 9L548 9M602 -9L650 -9" stroke-width="1.2"/>
+        <path d="M505 -8H531V9L505 10ZM634 -10L660 -11V8H634Z" fill="#363538" stroke-width="1.6"/>
+        <path stroke-dasharray="1 8" stroke-width="3" d="M511 1H525M641 -1H656"/>
+      </g>
+      <g id="arm" stroke="#ddd6ca" stroke-width="2.5">
+        <path d="M642 -14L700 0H657L744 -2L745 -23H760V11L650 14Z"/>
+        <path d="M660 4L737 3M667 8H690M752 -19V4" stroke-width="1.3"/>
+        <path d="M742 -24L790 -26V-12H742Z" fill="#fe4a3d" stroke="#ff6158"/>
+        <path d="M750 -20H782" stroke="#18181a" stroke-width="3"/>
+        <path d="M658 15Q715 81 742 13M658 15Q698 52 729 12" fill="none" stroke-width="1.6"/>
+      </g>
+    </defs>
+    <Terrain />
+    <g id="pad-art" stroke="#e7dfd1" stroke-width="2.1">
+      <g id="lp-pad-group">
+        <ellipse id="lp-ignition-glow" cx="845" cy="696" rx="460" ry="210" fill="url(#ignitionGlow)" stroke="none" opacity="0"/>
+        <path d="M407 709L1036 706L1104 744L346 747Z" fill="#454346"/>
+        <path d="M347 747L1104 744L1101 772L349 775Z" fill="#171719"/>
+        <path d="M366 751L1084 749L1084 765L366 768Z" fill="url(#hazard)" stroke="none"/>
+        <path d="M343 778L1100 775M1096 781L1154 825L1119 821M1056 780L1081 799M1002 781L1025 813M392 730L1048 725M905 736L1023 734M935 818L1084 815" stroke-width="1.4" fill="none" opacity=".58"/>
+        <path d="M761 726L788 698H799L812 638H877L892 698H903L932 725Z"/>
+        <path d="M780 721L801 703H886L910 721ZM810 692L821 643H870L878 692Z" fill="url(#hazard)" stroke-width="1.4"/>
+        <path d="M804 632L885 631L884 645H805ZM793 664H892V678H793Z"/>
+        <path d="M799 673H885M814 638H879" stroke="#ff493f" stroke-width="4"/>
+        <rect id="lp-throat-glow" x="809" y="625" width="71" height="6" fill="#ffefda" opacity="0"/>
+        <circle id="pad-rocket-anchor" cx="845" cy="616" r="2" fill="none" stroke="none" />
+        <g id="lp-arm-upper"><use href="#arm" y="460"/></g>
+        <g id="lp-arm-lower"><use href="#arm" x="-28" y="568"/></g>
+        <g id="lp-gantry">
+          <path d="M506 716L519 295L654 292L673 720Z" fill="#131316" fill-opacity=".48" stroke="#626064"/>
+          <path d="M563 293L564 711H603L600 293Z" stroke="#777274"/>
+          <rect x="570" y="294" width="15" height="412" fill="url(#ladder)" stroke="#aaa49b"/>
+          <path d="M511 290L524 291L521 714H506ZM642 289L656 289L660 714H644Z" fill="#85817a" stroke-width="3"/>
+          <path d="M517 297L513 702M648 309L650 672" stroke="#17171a" stroke-width="4"/>
+          {[292,376,460,544,628].map(y => <use href="#bay" y={y}/>)}
+          <path d="M494 703L674 701L680 724L486 727Z" fill="#343335" stroke-width="3"/>
+          <path d="M494 710L661 708M665 715H548M480 731L683 728" stroke-width="1.5"/>
+          <path d="M499 271V249L665 247V268M516 248V269M548 248V270M586 248V274M623 248V274M651 248V274M496 258L664 256" fill="none" stroke-width="2"/>
+          <path d="M538 248L553 188L564 247M552 191V161M543 223L561 235L542 244L556 212M536 239L551 207M637 247V202M630 222H644M630 212H643" fill="none"/>
+          <path d="M552 184Q513 164 468 183L495 195L462 213Q500 202 552 217Z" fill="#fb483c" stroke="#131315" stroke-width="2.5"/>
+          <path d="M540 186Q516 177 490 182M543 210L513 205" fill="none" stroke="#ff9582"/>
+          <path d="M500 188L529 200M526 186L503 202" stroke="#18181b" stroke-width="4"/>
+          <path d="M554 166V190" stroke-width="3"/>
+          <circle class="beacon" cx="553" cy="159" r="5" fill="#ff493e" stroke="#ff493e"/>
+          <path d="M553 136V146M535 143L542 151M572 141L564 149" stroke="#ff493e" stroke-width="3.5"/>
+          <path d="M488 268L677 265L681 288L487 291Z" stroke-width="3"/>
+          <path d="M493 273L671 271V283L492 286Z" fill="url(#hazard)" stroke="none"/>
+          <path d="M490 293Q448 506 507 671M499 291Q466 525 509 598M662 294Q700 387 662 453M659 309Q684 400 661 433" fill="none" stroke-width="1.8"/>
+          <path d="M488 363L499 368L499 396L485 391ZM661 474H678V512H659Z" fill="#ec4339" stroke="#151519"/>
+          <path d="M441 714Q419 619 498 618L503 629Q438 630 453 715ZM661 570Q717 576 709 707L697 709Q701 586 660 584Z" stroke-width="2"/>
+          <path d="M447 698Q438 646 470 631M702 702Q712 608 668 579" fill="none" stroke-width="1.2"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>

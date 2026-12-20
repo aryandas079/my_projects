@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eee6da" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<path id="star" fill="#f6efdf" d="M0 -15Q1 -1 10 0Q1 2 0 16Q-2 1 -11 0Q-2 -1 0 -15Z"/>
+<path id="outline" stroke-width="2.4" d="M0 -16L6 -4L17 -4L8 4L11 16L0 8L-11 15L-6 3L-16 -5L-4 -4L0 -17"/>
+</defs>
+<use href="#star" x="235" y="321"/><use href="#star" x="1165" y="125"/><use href="#star" x="129" y="679"/><use href="#star" x="711" y="127"/><use href="#star" x="1233" y="521"/>
+<use href="#outline" transform="translate(105 163) rotate(-16)" stroke="#ff5144"/><use href="#outline" transform="translate(1111 656) rotate(15)" stroke="#ff5144"/><use href="#outline" transform="translate(181 557) rotate(16) scale(.67)"/><use href="#outline" transform="translate(1299 291) rotate(-18) scale(.8)"/>
+<path d="M62 475L179 409L90 465L97 463L68 478Z" fill="#ff5144" stroke="none"/>
+<path d="M79 460L145 421M121 454L165 425M1194 326L1272 285L1201 326ZM1247 308L1304 278"/>
+<path d="M212 175h.1M632 97h.1M116 328h.1M54 567h.1M298 120h.1M1087 105h.1M1181 448h.1M1310 678h.1M1127 584h.1M38 213h.1M380 670h.1M945 682h.1M57 684h.1M800 164h.1M1337 492h.1M1266 150h.1" stroke-width="4"/>
+<path d="M28 317h.1M109 187h.1M207 623h.1M276 554h.1M993 102h.1M1211 666h.1M1332 193h.1M1159 223h.1M1280 463h.1M268 721h.1M1062 703h.1M92 616h.1M174 268h.1" stroke-width="2"/>
+</svg>

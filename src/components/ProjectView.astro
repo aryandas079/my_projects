@@ -1,0 +1,67 @@
+<!-- Clean 2D scroll-driven Project View: social image front, click to flip for details, ultra-smooth scrolling, zero 3D cursor -->
+<section
+  id="project-view"
+  aria-label="Projects tile view"
+  class="hidden fixed inset-0 z-[24] overflow-y-auto overflow-x-hidden bg-[#262529] text-[#f5f3f0]"
+>
+  <div id="project-view-runway" class="relative w-full" style="height: 100vh;">
+    <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden px-5 sm:px-10 pt-14 pb-20 sm:pb-24">
+      <!-- Top-left minimal heading matching Default view -->
+      <h2 class="absolute top-5 left-6 z-30 text-base sm:text-lg font-bold tracking-[-0.02em] text-[#f5f3f0] leading-none pointer-events-none select-none">
+        projects
+      </h2>
+
+      <!-- Top-right project number (red-marked area, aligned with projects & tabs) -->
+      <p
+        id="project-view-counter"
+        class="hidden absolute top-5 right-6 z-30 text-base sm:text-lg font-mono font-semibold tracking-[0.02em] text-[#f5f3f0]/90 tabular-nums leading-none pointer-events-none select-none"
+      ></p>
+
+      <!-- Dynamically mounted 2D stacked project tiles sized cleanly for 2:1 GitHub social preview images -->
+      <div
+        id="project-view-deck"
+        class="relative w-full max-w-3xl aspect-[2/1] max-h-[58vh]"
+        role="list"
+        aria-label="Featured GitHub project cards"
+      ></div>
+
+      <!-- Quiet honest empty/loading/error state when 0 featured repos exist -->
+      <div
+        id="project-view-empty"
+        class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-6"
+      >
+        <p id="project-view-empty-title" class="text-lg font-semibold text-[#f5f3f0] tracking-[-0.015em]"></p>
+        <p id="project-view-empty-body" class="mt-2 max-w-sm text-sm text-[#f5f3f0]/68 leading-relaxed"></p>
+        <button
+          id="project-view-retry"
+          type="button"
+          class="mt-5 px-4 py-2 text-xs font-medium rounded-md bg-[#c8433b] hover:bg-[#c8433b]/88 text-[#f5f3f0] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5f3f0]"
+        >
+          Check again
+        </button>
+      </div>
+
+      <nav id="deck-actions" aria-label="Project controls" hidden>
+        <button id="previous-project" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 46 26" aria-hidden="true"><path d="M42 14Q27 11 4 14L18 3M4 14L18 24M16 17L34 16"/></svg>
+        </button>
+        <button id="flip-project" type="button">flip card</button>
+        <button id="next-project" type="button" aria-label="Next project">
+          <svg viewBox="0 0 46 26" aria-hidden="true"><path d="M3 14Q26 9 42 13L28 3M42 13L29 24M11 17L26 15"/></svg>
+        </button>
+      </nav>
+
+      <!-- Subtle hairline progress bar at viewport bottom -->
+      <div
+        class="absolute inset-x-0 bottom-0 h-[2px] bg-[#f5f3f0]/10 pointer-events-none"
+        aria-hidden="true"
+      >
+        <div
+          id="project-view-progress"
+          class="h-full w-full origin-left bg-[#c8433b]"
+          style="transform: scaleX(0);"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

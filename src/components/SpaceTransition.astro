@@ -1,0 +1,161 @@
+---
+// Ultra-clean, silky-smooth 2D outer-space backdrop, single 2.5D shaded Moon, and curved Planet.
+// STRICTLY 3 colors only: Snow (#f5f3f0), Subtle Light Black (#262529), and Subtle Red (#c8433b).
+// Zero halftone dots, zero hatching lines, zero dashed clip-art rings — pure calm editorial depth.
+---
+
+<!-- Deep 2D cosmos backdrop: subtle-black void, soft atmospheric wash & crisp starfield -->
+<div
+  id="space-layer"
+  aria-hidden="true"
+  class="fixed inset-0 z-[2] pointer-events-none overflow-hidden will-change-transform"
+  style="opacity: 0;"
+>
+  <div
+    id="space-bg"
+    class="absolute inset-0"
+    style="background: radial-gradient(ellipse 115% 85% at 50% 108%, rgba(245, 243, 240, 0.06) 0%, rgba(200, 67, 59, 0.04) 38%, #262529 76%); background-color: #262529;"
+  ></div>
+
+  <!-- Soft atmospheric dust ribbon -->
+  <div
+    id="space-nebula"
+    class="absolute inset-0 will-change-transform"
+    style="opacity: 0; background: radial-gradient(ellipse 68% 26% at 28% 30%, rgba(245, 243, 240, 0.08) 0%, rgba(245, 243, 240, 0.02) 52%, transparent 78%), radial-gradient(ellipse 52% 24% at 76% 42%, rgba(200, 67, 59, 0.12) 0%, rgba(200, 67, 59, 0.03) 56%, transparent 80%);"
+  ></div>
+
+  <!-- Minimal crisp starfield -->
+  <svg
+    id="space-stars-far"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    class="absolute inset-0 w-full h-full will-change-transform"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g fill="#f5f3f0">
+      <circle cx="84" cy="92" r="1.1" opacity="0.65" />
+      <circle cx="146" cy="248" r="0.9" opacity="0.42" />
+      <circle cx="218" cy="64" r="1.4" opacity="0.82" />
+      <circle cx="268" cy="186" r="1.0" opacity="0.48" />
+      <circle cx="312" cy="342" r="1.2" opacity="0.56" />
+      <circle cx="378" cy="128" r="0.8" opacity="0.4" />
+      <circle cx="424" cy="52" r="1.3" opacity="0.78" />
+      <circle cx="468" cy="284" r="1.0" opacity="0.52" />
+      <circle cx="526" cy="166" r="1.5" opacity="0.84" />
+      <circle cx="584" cy="78" r="0.9" opacity="0.46" />
+      <circle cx="634" cy="322" r="1.1" opacity="0.6" />
+      <circle cx="688" cy="144" r="1.3" opacity="0.7" />
+      <circle cx="744" cy="48" r="1.0" opacity="0.48" />
+      <circle cx="802" cy="212" r="1.4" opacity="0.78" />
+      <circle cx="854" cy="96" r="0.9" opacity="0.42" />
+      <circle cx="912" cy="288" r="1.2" opacity="0.62" />
+      <circle cx="964" cy="132" r="1.0" opacity="0.5" />
+      <circle cx="1028" cy="58" r="1.5" opacity="0.8" />
+      <circle cx="1084" cy="224" r="0.9" opacity="0.44" />
+      <circle cx="1142" cy="108" r="1.2" opacity="0.68" />
+      <circle cx="1196" cy="312" r="1.1" opacity="0.52" />
+      <circle cx="1248" cy="76" r="1.4" opacity="0.82" />
+      <circle cx="1312" cy="192" r="0.9" opacity="0.46" />
+      <circle cx="1368" cy="118" r="1.1" opacity="0.62" />
+      <circle cx="1408" cy="296" r="0.9" opacity="0.48" />
+      <circle cx="62" cy="412" r="1.0" opacity="0.46" />
+      <circle cx="128" cy="534" r="1.4" opacity="0.7" />
+      <circle cx="188" cy="442" r="0.9" opacity="0.4" />
+      <circle cx="254" cy="596" r="1.2" opacity="0.56" />
+      <circle cx="336" cy="486" r="0.8" opacity="0.42" />
+      <circle cx="408" cy="638" r="1.3" opacity="0.64" />
+      <circle cx="492" cy="512" r="1.0" opacity="0.5" />
+      <circle cx="568" cy="684" r="0.9" opacity="0.38" />
+      <circle cx="642" cy="462" r="1.4" opacity="0.74" />
+      <circle cx="718" cy="576" r="1.0" opacity="0.46" />
+      <circle cx="788" cy="436" r="1.2" opacity="0.62" />
+      <circle cx="868" cy="612" r="0.9" opacity="0.38" />
+      <circle cx="946" cy="492" r="1.3" opacity="0.68" />
+      <circle cx="1018" cy="656" r="1.1" opacity="0.52" />
+      <circle cx="1098" cy="448" r="0.9" opacity="0.42" />
+      <circle cx="1174" cy="564" r="1.4" opacity="0.76" />
+      <circle cx="1262" cy="468" r="1.0" opacity="0.48" />
+      <circle cx="1338" cy="618" r="1.1" opacity="0.6" />
+      <circle cx="1394" cy="502" r="0.8" opacity="0.42" />
+    </g>
+
+    <!-- Quiet subtle-red accent stars -->
+    <g fill="#c8433b" opacity="0.68">
+      <circle cx="294" cy="214" r="1.8" />
+      <circle cx="1164" cy="176" r="1.6" />
+      <circle cx="614" cy="204" r="1.5" />
+      <circle cx="932" cy="364" r="1.6" />
+    </g>
+
+    <!-- Delicate 4-point cross flares -->
+    <g fill="#f5f3f0" opacity="0.72">
+      <path d="M526 156 L527.2 164.8 L536 166 L527.2 167.2 L526 176 L524.8 167.2 L516 166 L524.8 164.8 Z" opacity="0.52" />
+      <path d="M1028 48 L1029.2 56.8 L1038 58 L1029.2 59.2 L1028 68 L1026.8 59.2 L1018 58 L1026.8 56.8 Z" opacity="0.48" />
+    </g>
+  </svg>
+</div>
+
+<!-- Curved silky-smooth 2D planet horizon receding below the ascending cursor -->
+<div
+  id="space-planet-layer"
+  aria-hidden="true"
+  class="fixed inset-0 z-[4] pointer-events-none overflow-hidden"
+  style="opacity: 0;"
+>
+  <div
+    id="space-planet-wrap"
+    class="absolute left-1/2 will-change-transform"
+    style="top: 0; width: 180vmax; height: 180vmax; transform-origin: 50% 0%; transform: translate3d(-50%, 78vh, 0) scale(1.42);"
+  >
+    <!-- Soft atmospheric rim glow (snow limb fading softly into subtle red scatter) -->
+    <div
+      id="space-atmo-halo"
+      class="absolute inset-0 rounded-full"
+      style="background: radial-gradient(circle at 50% 50%, transparent 45.8%, rgba(200, 67, 59, 0.24) 48.2%, rgba(245, 243, 240, 0.44) 49.4%, rgba(200, 67, 59, 0.14) 51.0%, transparent 57%);"
+    ></div>
+
+    <!-- Main sculpted spherical 2D planet body (smooth, clean, zero grid lines or dots!) -->
+    <div
+      class="absolute rounded-full overflow-hidden"
+      style="inset: 4.5%; background: radial-gradient(circle at 50% 6%, #f5f3f0 0%, rgba(245, 243, 240, 0.34) 11%, rgba(200, 67, 59, 0.18) 25%, #262529 52%, #262529 100%); background-color: #262529; box-shadow: 0 -6px 38px rgba(245, 243, 240, 0.22), 0 -2px 12px rgba(200, 67, 59, 0.32), inset 0 14px 40px rgba(245, 243, 240, 0.26);"
+    >
+      <svg
+        viewBox="0 0 1000 1000"
+        class="w-full h-full"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <radialGradient id="planetRimWash" cx="50%" cy="6%" r="54%">
+            <stop offset="0%" stop-color="#f5f3f0" stop-opacity="0.38" />
+            <stop offset="34%" stop-color="#c8433b" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#262529" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="cloudSoftGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5f3f0" stop-opacity="0.28" />
+            <stop offset="60%" stop-color="#f5f3f0" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#f5f3f0" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Quiet atmospheric landmass silhouettes -->
+        <g fill="#f5f3f0" fill-opacity="0.09">
+          <path d="M180 180 Q245 142 325 162 Q382 184 412 138 Q465 110 516 144 Q492 206 432 232 Q374 268 310 242 Q232 262 180 180 Z" />
+          <path d="M558 122 Q632 88 712 126 Q784 156 838 140 Q868 188 806 232 Q746 254 676 236 Q614 252 578 202 Q534 170 558 122 Z" />
+          <path d="M292 318 Q364 282 448 312 Q512 346 474 402 Q408 424 336 392 Q264 362 292 318 Z" />
+        </g>
+
+        <!-- Soft sunlit cloud bands sweeping along the upper horizon -->
+        <g fill="url(#cloudSoftGrad)">
+          <ellipse cx="320" cy="112" rx="176" ry="26" transform="rotate(-10 320 112)" />
+          <ellipse cx="520" cy="84" rx="228" ry="24" transform="rotate(2 520 84)" />
+          <ellipse cx="730" cy="118" rx="164" ry="22" transform="rotate(11 730 118)" />
+          <ellipse cx="440" cy="176" rx="152" ry="20" transform="rotate(-5 440 176)" />
+          <ellipse cx="635" cy="196" rx="138" ry="18" transform="rotate(6 635 196)" />
+        </g>
+
+        <!-- Luminous upper atmospheric limb wash -->
+        <rect x="0" y="0" width="1000" height="1000" fill="url(#planetRimWash)" />
+      </svg>
+    </div>
+  </div>
+</div>

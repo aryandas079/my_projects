@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@import "./ink.css";
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Strict 3-color design system: Snow, Subtle Light Black, Subtle Red */
+  --color-snow: #f5f3f0;
+  --color-ink: #262529;
+  --color-crimson: #c8433b;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-snow);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson);
+    color: var(--color-snow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #brand-hero,
+  #launchpad-layer,
+  #sky-moon-layer,
+  #space-planet-wrap {
+    transition: none !important;
+  }
+}

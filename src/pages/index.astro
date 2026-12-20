@@ -1,0 +1,167 @@
+---
+import SoundToggle from '../components/SoundToggle.astro';
+import '../styles/global.css';
+import Moon from '../components/Moon.astro';
+import LaunchPad2D from '../components/LaunchPad2D.astro';
+import SpaceTransition from '../components/SpaceTransition.astro';
+import GalaxyUniverse from '../components/GalaxyUniverse.astro';
+import ProjectView from '../components/ProjectView.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>aryandas projects</title>
+  </head>
+  <body class="bg-[#262529] text-[#f5f3f0]">
+    <SpaceTransition />
+
+    <LaunchPad2D />
+    <Moon />
+
+    <div
+      id="brand-hero"
+      class="fixed bottom-4 sm:bottom-6 left-4 sm:left-8 right-4 z-[15] pointer-events-none select-none will-change-transform"
+    >
+      <h1
+        class="font-display font-bold lowercase tracking-[-0.045em] leading-none text-[#c8433b] whitespace-nowrap inline-flex items-start"
+        style="font-size: clamp(2.8rem, 11vw, 9.6rem);"
+      >
+        <span>aryandas</span><sup
+          class="font-semibold tracking-[-0.02em] leading-none ml-[0.14em]"
+          style="font-size: 0.24em; top: 0.16em; position: relative;"
+        >projects</sup>
+      </h1>
+    </div>
+
+    <div
+      id="cursor-stage"
+      aria-label="3D cursor roaming over a 2D shaded launchpad and launching into space on scroll"
+      class="fixed inset-0 z-[20] w-screen h-screen overflow-hidden pointer-events-none"
+    ></div>
+
+    <!-- Subtle borderless two-tab view switcher throughout the page -->
+    <div
+      id="view-tabs"
+      role="tablist"
+      aria-label="View mode"
+      class="fixed top-6 left-1/2 -translate-x-1/2 z-[32] flex items-center gap-4 sm:gap-5"
+    >
+      <button
+        id="tab-default-view"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        class="text-xs font-medium tracking-[-0.01em] text-[#f5f3f0]/95 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b] rounded-sm"
+      >
+        Default view
+      </button>
+      <button
+        id="tab-project-view"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="text-xs font-medium tracking-[-0.01em] text-[#f5f3f0]/44 hover:text-[#f5f3f0]/86 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b] rounded-sm"
+      >
+        Project view
+      </button>
+    </div>
+
+    <!-- Subtle speaker toggle button (top-right corner, 3-color graphic raised button) -->
+    <SoundToggle />
+    <button id="scroll-cue" type="button" class="fixed z-[25]">
+      <span>scroll to launch</span>
+      <svg width="42" height="52" viewBox="0 0 42 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7Q36 -5 26 46L15 30M26 46L39 31" stroke-width="3.5"/>
+        <path d="M23 45L11 33M11 10Q24 10 23 31" stroke-width="1.6"/>
+      </svg>
+    </button>
+
+    <!-- Minimal heading emerging beneath the black hole accretion disk -->
+    <div
+      id="projects-label"
+      class="fixed inset-x-0 bottom-[12vh] z-[24] text-center pointer-events-none select-none will-change-transform"
+      style="opacity: 0;"
+    >
+      <h2
+        class="font-display font-bold lowercase tracking-[-0.03em] leading-none text-[#f5f3f0]"
+        style="font-size: clamp(2rem, 5.4vw, 4.4rem);"
+      >
+        projects
+      </h2>
+    </div>
+
+    <!-- Interactive multi-galaxy universe populated live from GitHub repositories -->
+    <GalaxyUniverse />
+
+    <!-- Clean 2D scroll-driven tile-by-tile Project View (no 3D cursor) -->
+    <ProjectView />
+
+    <!-- Scroll runway driving home -> launch -> outer space -> wormhole -> black hole -> dot -> big bang -> light-years planet tour -->
+    <main id="scroll-runway" class="relative z-0 w-full h-[1680vh] pointer-events-none" aria-hidden="true"></main>
+
+    <script>
+      import { mountCursorRocketScene } from '../scripts/cursorScene';
+
+      const stage = document.getElementById('cursor-stage');
+      const tabDefault = document.getElementById('tab-default-view');
+      const tabProject = document.getElementById('tab-project-view');
+
+      if (stage) {
+        const controller = mountCursorRocketScene(stage);
+
+        const syncTabs = (mode: 'default' | 'projects') => {
+          const isProjects = mode === 'projects';
+          tabDefault?.setAttribute('aria-selected', String(!isProjects));
+          tabProject?.setAttribute('aria-selected', String(isProjects));
+
+        };
+
+        const onDefaultClick = () => {
+          if (location.hash === '#projects') history.replaceState(null, '', location.pathname + location.search);
+          controller.setViewMode('default');
+          syncTabs('default');
+        };
+        const onProjectClick = () => {
+          controller.setViewMode('projects');
+          syncTabs('projects');
+        };
+
+        document.getElementById('scroll-cue')?.addEventListener('click', () => {
+          if (document.body.classList.contains('static-sky') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            onProjectClick();
+            tabProject?.focus();
+          } else {
+            controller.launch();
+          }
+        });
+        document.getElementById('view-tabs')?.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const target = event.target === tabDefault ? tabProject : tabDefault;
+          target?.focus();
+          target?.click();
+        });
+        if (document.body.classList.contains('static-sky')) {
+          const label = document.querySelector('#scroll-cue span');
+          if (label) label.textContent = 'view projects';
+        }
+        if (location.hash === '#projects') onProjectClick();
+        tabDefault?.addEventListener('click', onDefaultClick);
+        tabProject?.addEventListener('click', onProjectClick);
+        window.addEventListener(
+          'pagehide',
+          (event) => {
+            if (event.persisted) return;
+            tabDefault?.removeEventListener('click', onDefaultClick);
+            tabProject?.removeEventListener('click', onProjectClick);
+            controller.dispose();
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

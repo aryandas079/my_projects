@@ -1,0 +1,44 @@
+<!-- Clean multi-galaxy star universe: only 'projects' heading on top, pure galaxies and clickable stars -->
+<section
+  id="galaxy-layer"
+  aria-label="Projects universe mapped from GitHub repositories"
+  class="fixed inset-0 z-[22] pointer-events-none select-none opacity-0 overflow-hidden"
+>
+  <!-- Interactive pan surface (active only once the Big Bang settles into the universe) -->
+  <div
+    id="galaxy-drag-surface"
+    class="absolute inset-0 cursor-grab active:cursor-grabbing touch-none"
+    role="application"
+    aria-label="Drag to pan across project galaxies"
+  ></div>
+
+  <!-- Faint constellation connector lines linking close neighbor stars within each galaxy -->
+  <svg
+    id="galaxy-links-svg"
+    class="absolute inset-0 w-full h-full pointer-events-none"
+    aria-hidden="true"
+  ></svg>
+
+  <!-- Dynamically created repository star buttons (scales gracefully from 1 to 100+ stars) -->
+  <div
+    id="galaxy-stars"
+    class="absolute inset-0 pointer-events-none"
+    role="list"
+    aria-label="Featured GitHub repository stars"
+  ></div>
+
+  <!-- Minimal top-left heading only (all other text and zoom buttons removed) -->
+  <header class="absolute top-5 left-6 z-[26] pointer-events-none">
+    <h2 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#f5f3f0] leading-none">
+      projects
+    </h2>
+  </header>
+</section>
+
+<div id="repo-modal" role="dialog" aria-modal="true" aria-labelledby="repo-modal-title"
+  class="hidden fixed inset-0 z-[40] flex items-center justify-center p-4">
+  <div class="relative w-full max-w-xl">
+    <button id="repo-modal-close" type="button" aria-label="Close project details">×</button>
+    <div id="repo-modal-panel" class="project-info"></div>
+  </div>
+</div>

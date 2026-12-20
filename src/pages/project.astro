@@ -1,0 +1,225 @@
+---
+import SoundToggle from '../components/SoundToggle.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>project — aryandas</title>
+  </head>
+  <body class="min-h-screen bg-[#262529] text-[#f5f3f0] antialiased">
+    <!-- Minimal 3-zone top bar -->
+    <header class="sticky top-0 z-30 border-b border-[#f5f3f0]/12 bg-[#262529]/92 backdrop-blur-sm">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <a
+          href="/#projects"
+          class="text-sm font-semibold tracking-[-0.015em] text-[#f5f3f0]/86 hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b] rounded"
+        >
+          ← Back to projects
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#f5f3f0]/62">
+          <a href="#overview" class="hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">Overview</a>
+          <a href="#languages" id="nav-languages" class="hidden hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">Languages</a>
+          <a href="#release" id="nav-release" class="hidden hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">Release</a>
+          <a href="#readme" id="nav-readme" class="hidden hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">Documentation</a>
+          <a href="#more" class="hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">More</a>
+        </nav>
+
+        <a
+          id="top-github-cta"
+          href="https://github.com/aryandas079"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-md bg-[#c8433b] hover:bg-[#c8433b]/88 text-[#f5f3f0] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5f3f0]"
+        >
+          View on GitHub
+        </a>
+      </div>
+    </header>
+
+    <SoundToggle />
+    <!-- Loading state -->
+    <main id="project-loading" class="mx-auto max-w-6xl px-5 sm:px-8 py-24 sm:py-32">
+      <div class="animate-pulse space-y-6 max-w-xl">
+        <div class="h-3 w-40 rounded bg-[#f5f3f0]/10"></div>
+        <div class="h-12 w-3/4 rounded bg-[#f5f3f0]/12"></div>
+        <div class="h-4 w-full rounded bg-[#f5f3f0]/10"></div>
+        <div class="h-4 w-2/3 rounded bg-[#f5f3f0]/10"></div>
+      </div>
+    </main>
+
+    <!-- Empty / not-found state -->
+    <main id="project-error" class="hidden mx-auto max-w-xl px-5 sm:px-8 py-28 text-center">
+      <h1 id="project-error-title" class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#f5f3f0]">
+        Project not found
+      </h1>
+      <p id="project-error-body" class="mt-3 text-sm text-[#f5f3f0]/68 leading-relaxed">
+        We couldn't load that repository from GitHub right now.
+      </p>
+      <a
+        href="/#projects"
+        class="mt-7 inline-flex items-center px-5 py-2.5 rounded-md bg-[#c8433b] hover:bg-[#c8433b]/88 text-[#f5f3f0] text-xs font-semibold transition-colors"
+      >
+        Return to projects
+      </a>
+    </main>
+
+    <!-- Dynamic custom website content -->
+    <main id="project-content" class="hidden">
+      <!-- Split-screen Hero -->
+      <section id="overview" class="mx-auto max-w-6xl px-5 sm:px-8 pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex items-center gap-3">
+              <img
+                id="hero-logo"
+                alt=""
+                referrerpolicy="no-referrer"
+                class="hidden w-9 h-9 rounded-md object-contain bg-[#262529]"
+              />
+              <p id="hero-kicker" class="text-xs font-mono text-[#c8433b] tracking-[0.01em]"></p>
+            </div>
+
+            <h1
+              id="hero-title"
+              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] leading-[1.04] text-[#f5f3f0] [text-wrap:balance]"
+            ></h1>
+
+            <p id="hero-desc" class="text-base sm:text-lg text-[#f5f3f0]/78 leading-relaxed max-w-[54ch]"></p>
+
+            <p id="hero-subtitle" class="hidden text-sm text-[#f5f3f0]/58 leading-relaxed max-w-[54ch]"></p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                id="hero-github-btn"
+                href="https://github.com/aryandas079"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-md bg-[#c8433b] hover:bg-[#c8433b]/88 text-[#f5f3f0] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5f3f0]"
+              >
+                View on GitHub
+              </a>
+              <a
+                id="hero-live-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden px-5 py-2.5 rounded-md border border-[#f5f3f0]/26 hover:border-[#f5f3f0]/65 text-[#f5f3f0] text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b]"
+              >
+                Visit live site
+              </a>
+              <a
+                id="hero-readme-btn"
+                href="#readme"
+                class="hidden px-4 py-2.5 text-xs font-medium text-[#f5f3f0]/72 hover:text-[#f5f3f0] underline underline-offset-4 decoration-[#f5f3f0]/28 hover:decoration-[#c8433b] transition-colors whitespace-nowrap shrink-0"
+              >
+                Read documentation
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative aspect-[2/1] w-full overflow-hidden rounded-lg border border-[#f5f3f0]/18 bg-[#262529]">
+              <div
+                id="hero-preview-fallback"
+                class="absolute inset-0 flex items-center justify-center p-8 text-center bg-[#262529]"
+              >
+                <span id="hero-preview-fallback-title" class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#f5f3f0]"></span>
+              </div>
+              <img
+                id="hero-preview-img"
+                alt=""
+                referrerpolicy="no-referrer"
+                class="relative w-full h-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width live GitHub metrics strip -->
+        <div
+          id="stats-strip"
+          class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-[#f5f3f0]/12 divide-y sm:divide-y-0 sm:divide-x divide-[#f5f3f0]/12"
+        ></div>
+
+        <!-- Unboxed specs extracted live from README shields badges & repo topics -->
+        <div id="specs-block" class="hidden mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-xs"></div>
+        <p id="topics-line" class="hidden mt-4 text-xs font-mono text-[#f5f3f0]/50 leading-relaxed"></p>
+      </section>
+
+      <!-- Language Composition -->
+      <section id="languages" class="hidden mx-auto max-w-6xl px-5 sm:px-8 py-10 border-t border-[#f5f3f0]/12 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <h2 class="text-base font-bold tracking-[-0.015em] text-[#f5f3f0]">Languages</h2>
+          <p id="languages-summary" class="text-xs font-mono text-[#f5f3f0]/58 tabular-nums"></p>
+        </div>
+        <div id="languages-bar" class="h-2.5 w-full rounded-sm overflow-hidden flex bg-[#f5f3f0]/10"></div>
+        <div id="languages-legend" class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-[#f5f3f0]/76 tabular-nums"></div>
+      </section>
+
+      <!-- Latest Release -->
+      <section id="release" class="hidden mx-auto max-w-6xl px-5 sm:px-8 py-10 border-t border-[#f5f3f0]/12 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-mono text-[#c8433b]">Latest release</p>
+            <h2 id="release-title" class="mt-1.5 text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#f5f3f0]"></h2>
+            <p id="release-date" class="mt-1 text-xs font-mono text-[#f5f3f0]/54 tabular-nums"></p>
+          </div>
+          <a
+            id="release-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-md border border-[#f5f3f0]/26 hover:border-[#f5f3f0]/65 text-[#f5f3f0] text-xs font-medium transition-colors whitespace-nowrap shrink-0 self-start"
+          >
+            View release notes
+          </a>
+        </div>
+        <p id="release-body" class="mt-4 max-w-[72ch] text-sm text-[#f5f3f0]/76 leading-relaxed whitespace-pre-line"></p>
+      </section>
+
+      <!-- Full Structured README Documentation -->
+      <section id="readme" class="hidden mx-auto max-w-6xl px-5 sm:px-8 py-12 sm:py-16 border-t border-[#f5f3f0]/12 scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <aside id="readme-toc-wrap" class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24">
+              <p class="text-xs font-semibold text-[#f5f3f0] mb-3">On this page</p>
+              <nav id="readme-toc" aria-label="Documentation sections" class="space-y-2 text-xs"></nav>
+            </div>
+          </aside>
+          <article id="readme-body" class="lg:col-span-9 min-w-0"></article>
+        </div>
+      </section>
+
+      <!-- More Featured Projects -->
+      <section id="more" class="mx-auto max-w-6xl px-5 sm:px-8 py-14 border-t border-[#f5f3f0]/12 scroll-mt-20">
+        <div class="flex items-baseline justify-between gap-4 mb-6">
+          <h2 class="text-lg font-bold tracking-[-0.02em] text-[#f5f3f0]">More projects</h2>
+          <a href="/#projects" class="text-xs text-[#f5f3f0]/62 hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">
+            All projects
+          </a>
+        </div>
+        <div id="more-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#f5f3f0]/10 py-8">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#f5f3f0]/50">
+        <span>aryandas079</span>
+        <a href="https://github.com/aryandas079" target="_blank" rel="noopener noreferrer" class="hover:text-[#f5f3f0] transition-colors">
+          github.com/aryandas079
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      import { initProjectPage } from '../scripts/projectPage';
+      initProjectPage();
+    </script>
+  </body>
+</html>
