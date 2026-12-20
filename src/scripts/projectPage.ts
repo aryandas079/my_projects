@@ -259,23 +259,43 @@ export function initProjectPage(): void {
 
     if (heroPreviewImg) {
       heroPreviewImg.alt = `${project.name} preview`;
+      const fallbackCardSrc = project.socialImageUrl;
+      heroPreviewImg.onload = () => {
+        if (heroPreviewImg.naturalWidth > 0) {
+          heroPreviewImg.style.opacity = '1';
+        }
+      };
+      heroPreviewImg.onerror = () => {
+        const current = heroPreviewImg.getAttribute('src') || '';
+        if (fallbackCardSrc && current !== fallbackCardSrc) {
+          heroPreviewImg.src = fallbackCardSrc;
+          return;
+        }
+        heroPreviewImg.style.opacity = '0';
+      };
       const initial = getSocialImageUrl(project);
       if (initial) {
         heroPreviewImg.src = initial;
-        heroPreviewImg.onload = () => {
+        if (heroPreviewImg.complete && heroPreviewImg.naturalWidth > 0) {
           heroPreviewImg.style.opacity = '1';
-        };
+        }
       }
       void resolveSocialImageUrl(project).then((realUrl) => {
-        if (!realUrl) return;
-        if (heroPreviewImg.getAttribute('src') !== realUrl) {
+        const candidate = realUrl || fallbackCardSrc;
+        if (!candidate) return;
+        if (heroPreviewImg.getAttribute('src') !== candidate) {
           const pre = new Image();
           pre.referrerPolicy = 'no-referrer';
           pre.onload = () => {
-            heroPreviewImg.src = realUrl;
+            heroPreviewImg.src = candidate;
             heroPreviewImg.style.opacity = '1';
           };
-          pre.src = realUrl;
+          pre.onerror = () => {
+            if (fallbackCardSrc && candidate !== fallbackCardSrc) {
+              heroPreviewImg.src = fallbackCardSrc;
+            }
+          };
+          pre.src = candidate;
         } else if (heroPreviewImg.complete && heroPreviewImg.naturalWidth > 0) {
           heroPreviewImg.style.opacity = '1';
         }

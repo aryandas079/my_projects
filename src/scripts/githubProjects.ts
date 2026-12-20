@@ -190,13 +190,23 @@ interface RepoMetaEntry {
   watchers: number | null;
 }
 
+async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 let repoMetaPromise: Promise<Record<string, RepoMetaEntry>> | null = null;
 
 function fetchRepoMetaMap(): Promise<Record<string, RepoMetaEntry>> {
   if (repoMetaPromise) return repoMetaPromise;
-  repoMetaPromise = (async () => {
+  const task = (async () => {
     try {
-      const res = await fetch(import.meta.env.BASE_URL + 'repo-meta.json', { signal: AbortSignal.timeout(4500) });
+      const res = await fetchWithTimeout(import.meta.env.BASE_URL + 'repo-meta.json', 5000);
       if (!res.ok) return {};
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) return {};
@@ -218,12 +228,16 @@ function fetchRepoMetaMap(): Promise<Record<string, RepoMetaEntry>> {
       return {};
     }
   })();
+  repoMetaPromise = task.then((result) => {
+    if (Object.keys(result).length === 0) repoMetaPromise = null;
+    return result;
+  });
   return repoMetaPromise;
 }
 
 function fetchOgMap(): Promise<Record<string, string>> {
   if (ogMapPromise) return ogMapPromise;
-  ogMapPromise = (async () => {
+  const task = (async () => {
     const meta = await fetchRepoMetaMap();
     if (Object.keys(meta).length > 0) {
       const mapped: Record<string, string> = {};
@@ -233,7 +247,7 @@ function fetchOgMap(): Promise<Record<string, string>> {
       if (Object.keys(mapped).length > 0) return mapped;
     }
     try {
-      const res = await fetch(import.meta.env.BASE_URL + 'og-map.json', { signal: AbortSignal.timeout(4500) });
+      const res = await fetchWithTimeout(import.meta.env.BASE_URL + 'og-map.json', 5000);
       if (!res.ok) return {};
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) return {};
@@ -251,6 +265,10 @@ function fetchOgMap(): Promise<Record<string, string>> {
       return {};
     }
   })();
+  ogMapPromise = task.then((result) => {
+    if (Object.keys(result).length === 0) ogMapPromise = null;
+    return result;
+  });
   return ogMapPromise;
 }
 
@@ -308,9 +326,9 @@ export function resolveSocialImageUrl(project: GitHubProject): Promise<string | 
     // 2. Same-origin live proxy (/__og) for dev/preview and newly updated previews
     if (!resolved && import.meta.env.DEV) {
       try {
-        const proxyRes = await fetch(
+        const proxyRes = await fetchWithTimeout(
           `/__og?repo=${encodeURIComponent(project.fullName)}`,
-          { signal: AbortSignal.timeout(5500) },
+          5500,
         );
         if (proxyRes.ok && (proxyRes.headers.get('content-type') || '').includes('application/json')) {
           const data = (await proxyRes.json()) as { url?: unknown };
@@ -331,9 +349,9 @@ export function resolveSocialImageUrl(project: GitHubProject): Promise<string | 
     // 4. Public CORS proxy fallback for brand-new repos added after static build
     if (!resolved) {
       try {
-        const corsRes = await fetch(
+        const corsRes = await fetchWithTimeout(
           `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://github.com/${project.fullName}`)}`,
-          { signal: AbortSignal.timeout(6500) },
+          3500,
         );
         if (corsRes.ok) {
           const html = await corsRes.text();
@@ -690,12 +708,17 @@ export function createGitHubProjectsWatcher(
   let pollTimer = 0;
 
   const cached = readCache();
+  const isCachedRateLimited = Boolean(
+    cached && cached.projects.length === 0 && cached.rateLimitResetAt && Date.now() < cached.rateLimitResetAt,
+  );
   let state: GitHubProjectsSnapshot = {
     projects: cached?.projects ?? [],
     status: cached
       ? cached.projects.length > 0
         ? 'ready'
-        : 'empty'
+        : isCachedRateLimited
+          ? 'rate-limited'
+          : 'empty'
       : 'loading',
     lastSyncedAt: cached?.lastSyncedAt ?? null,
     rateLimitResetAt: cached?.rateLimitResetAt ?? null,
@@ -752,9 +775,10 @@ export function createGitHubProjectsWatcher(
         if (disposed) break;
         let resolvedWatchers: number | null = null;
         if (import.meta.env.DEV) try {
-          const proxyRes = await fetch(`/__og?repo=${encodeURIComponent(p.fullName)}`, {
-            signal: AbortSignal.timeout(4500),
-          });
+          const proxyRes = await fetchWithTimeout(
+            `/__og?repo=${encodeURIComponent(p.fullName)}`,
+            4500,
+          );
           if (proxyRes.ok && (proxyRes.headers.get('content-type') || '').includes('application/json')) {
             const data = (await proxyRes.json()) as { watchers?: unknown };
             if (typeof data.watchers === 'number' && Number.isFinite(data.watchers)) {

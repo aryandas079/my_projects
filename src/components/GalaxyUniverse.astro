@@ -2,14 +2,13 @@
 <section
   id="galaxy-layer"
   aria-label="Projects universe mapped from GitHub repositories"
-  class="fixed inset-0 z-[22] pointer-events-none select-none opacity-0 overflow-hidden"
+  class="fixed inset-0 z-[22] pointer-events-none select-none opacity-0 overflow-hidden touch-pan-y"
 >
-  <!-- Interactive pan surface (active only once the Big Bang settles into the universe) -->
+  <!-- Interactive space surface: vertical touch scrolling stays native, tap empty space steers the 3D cursor -->
   <div
     id="galaxy-drag-surface"
-    class="absolute inset-0 cursor-grab active:cursor-grabbing touch-none"
-    role="application"
-    aria-label="Drag to pan across project galaxies"
+    class="absolute inset-0 touch-pan-y"
+    aria-label="Tap empty space to steer the 3D cursor"
   ></div>
 
   <!-- Faint constellation connector lines linking close neighbor stars within each galaxy -->

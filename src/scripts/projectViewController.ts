@@ -78,6 +78,8 @@ export function createProjectViewController(): ProjectViewController {
     tile.flipper.style.transform = next ? 'rotateY(180deg)' : 'rotateY(0deg)';
     // Keep front face cleanly non-bleeding after rotating away
     tile.frontFace.style.opacity = next ? '0' : '1';
+    tile.backFace.style.opacity = next ? '1' : '0';
+    tile.backFace.style.pointerEvents = next ? 'auto' : 'none';
     tile.flipper.setAttribute('aria-pressed', String(next));
     tile.flipper.setAttribute(
       'aria-label',
@@ -192,22 +194,37 @@ export function createProjectViewController(): ProjectViewController {
       fallback.append(fbTitle);
 
       const initialSrc = getSocialImageUrl(project);
+      const fallbackCardSrc = project.socialImageUrl;
       const img = document.createElement('img');
-      if (initialSrc) {
-        img.src = initialSrc;
-      }
       img.alt = `${project.name} social preview`;
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
       img.className = 'relative w-full h-full object-cover opacity-0 transition-opacity duration-300';
+      const showPreview = (url: string) => {
+        if (disposed || !img.isConnected || !url) return;
+        if (img.getAttribute('src') !== url) {
+          img.src = url;
+        }
+        if (img.complete && img.naturalWidth > 0) {
+          img.style.opacity = '1';
+        }
+      };
       img.addEventListener('load', () => {
-        if (img.getAttribute('src')) {
+        if (img.getAttribute('src') && img.naturalWidth > 0) {
           img.style.opacity = '1';
         }
       });
       img.addEventListener('error', () => {
+        const current = img.getAttribute('src') || '';
+        if (fallbackCardSrc && current !== fallbackCardSrc) {
+          img.src = fallbackCardSrc;
+          return;
+        }
         img.style.opacity = '0';
       });
+      if (initialSrc) {
+        showPreview(initialSrc);
+      }
 
       // Subtle ink veil darkening deeper cards in the stack (strictly #262529)
       const depthVeil = document.createElement('div');
@@ -232,23 +249,38 @@ export function createProjectViewController(): ProjectViewController {
 
       // Dynamically resolve and display the repository's original uploaded Social preview image (og:image)
       void resolveSocialImageUrl(project).then((realUrl) => {
-        if (disposed || !realUrl || !img.isConnected) return;
-        if (img.getAttribute('src') !== realUrl) {
-          const preloader = new Image();
-          preloader.referrerPolicy = 'no-referrer';
-          preloader.onload = () => {
-            if (disposed || !img.isConnected) return;
-            img.src = realUrl;
+        if (disposed || !img.isConnected) return;
+        const candidate = realUrl || fallbackCardSrc;
+        if (!candidate) return;
+        if (img.getAttribute('src') === candidate) {
+          if (img.complete && img.naturalWidth > 0) {
             img.style.opacity = '1';
-          };
-          preloader.src = realUrl;
+          }
+          return;
         }
+        const preloader = new Image();
+        preloader.referrerPolicy = 'no-referrer';
+        preloader.onload = () => {
+          if (disposed || !img.isConnected) return;
+          img.src = candidate;
+          img.style.opacity = '1';
+        };
+        preloader.onerror = () => {
+          if (disposed || !img.isConnected) return;
+          if (fallbackCardSrc && candidate !== fallbackCardSrc) {
+            showPreview(fallbackCardSrc);
+          }
+        };
+        preloader.src = candidate;
       });
 
       const back = document.createElement('div');
-      back.className = 'project-info absolute inset-0 overflow-y-auto';
+      back.className = 'project-info absolute inset-0 overflow-y-auto transition-opacity duration-200';
       back.inert = true;
       back.style.backfaceVisibility = 'hidden';
+      back.style.webkitBackfaceVisibility = 'hidden';
+      back.style.opacity = '0';
+      back.style.pointerEvents = 'none';
       back.style.transform = 'rotateY(180deg)';
 
       const watchersValEl = renderProjectDetails(back, project);
