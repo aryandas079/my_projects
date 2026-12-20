@@ -299,7 +299,7 @@ export function mountCursorRocketScene(container: HTMLElement): CursorRocketCont
       top: ${py}px;
       width: 28px;
       height: 28px;
-      background: url(/favicon.svg) center / contain no-repeat;
+      background: url(${import.meta.env.BASE_URL}favicon.svg) center / contain no-repeat;
       transform: translate(-50%, -50%) scale(0.35);
       opacity: 0.9;
       pointer-events: none;

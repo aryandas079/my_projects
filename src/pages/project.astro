@@ -8,7 +8,7 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href={import.meta.env.BASE_URL + "favicon.svg"} />
     <title>project — aryandas</title>
   </head>
   <body class="min-h-screen bg-[#262529] text-[#f5f3f0] antialiased">
@@ -16,7 +16,7 @@ import '../styles/global.css';
     <header class="sticky top-0 z-30 border-b border-[#f5f3f0]/12 bg-[#262529]/92 backdrop-blur-sm">
       <div class="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
         <a
-          href="/#projects"
+          href={import.meta.env.BASE_URL + "#projects"}
           class="text-sm font-semibold tracking-[-0.015em] text-[#f5f3f0]/86 hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8433b] rounded"
         >
           ← Back to projects
@@ -62,7 +62,7 @@ import '../styles/global.css';
         We couldn't load that repository from GitHub right now.
       </p>
       <a
-        href="/#projects"
+        href={import.meta.env.BASE_URL + "#projects"}
         class="mt-7 inline-flex items-center px-5 py-2.5 rounded-md bg-[#c8433b] hover:bg-[#c8433b]/88 text-[#f5f3f0] text-xs font-semibold transition-colors"
       >
         Return to projects
@@ -200,7 +200,7 @@ import '../styles/global.css';
       <section id="more" class="mx-auto max-w-6xl px-5 sm:px-8 py-14 border-t border-[#f5f3f0]/12 scroll-mt-20">
         <div class="flex items-baseline justify-between gap-4 mb-6">
           <h2 class="text-lg font-bold tracking-[-0.02em] text-[#f5f3f0]">More projects</h2>
-          <a href="/#projects" class="text-xs text-[#f5f3f0]/62 hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">
+          <a href={import.meta.env.BASE_URL + "#projects"} class="text-xs text-[#f5f3f0]/62 hover:text-[#f5f3f0] transition-colors whitespace-nowrap shrink-0">
             All projects
           </a>
         </div>

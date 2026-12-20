@@ -188,6 +188,8 @@ function githubOgPreviewPlugin() {
 
 export default defineConfig({
   site: 'https://aryandas079.github.io',
+  base: process.env.PAGES_BASE || '/',
+  trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [mdx(), sitemap()],
   server: {

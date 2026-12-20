@@ -94,7 +94,7 @@ const MAX_PAGES = 20; // supports up to 2,000 public repositories
 const PER_PAGE = 100;
 
 export function getProjectWebsiteUrl(project: Pick<GitHubProject, 'name'>): string {
-  return `/project?repo=${encodeURIComponent(project.name)}`;
+  return `${import.meta.env.BASE_URL}project/?repo=${encodeURIComponent(project.name)}`;
 }
 
 export function getVisibleTopics(topics: string[]): string[] {
@@ -196,7 +196,7 @@ function fetchRepoMetaMap(): Promise<Record<string, RepoMetaEntry>> {
   if (repoMetaPromise) return repoMetaPromise;
   repoMetaPromise = (async () => {
     try {
-      const res = await fetch('/repo-meta.json', { signal: AbortSignal.timeout(4500) });
+      const res = await fetch(import.meta.env.BASE_URL + 'repo-meta.json', { signal: AbortSignal.timeout(4500) });
       if (!res.ok) return {};
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) return {};
@@ -233,7 +233,7 @@ function fetchOgMap(): Promise<Record<string, string>> {
       if (Object.keys(mapped).length > 0) return mapped;
     }
     try {
-      const res = await fetch('/og-map.json', { signal: AbortSignal.timeout(4500) });
+      const res = await fetch(import.meta.env.BASE_URL + 'og-map.json', { signal: AbortSignal.timeout(4500) });
       if (!res.ok) return {};
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) return {};
@@ -306,7 +306,7 @@ export function resolveSocialImageUrl(project: GitHubProject): Promise<string | 
     }
 
     // 2. Same-origin live proxy (/__og) for dev/preview and newly updated previews
-    if (!resolved) {
+    if (!resolved && import.meta.env.DEV) {
       try {
         const proxyRes = await fetch(
           `/__og?repo=${encodeURIComponent(project.fullName)}`,
@@ -751,7 +751,7 @@ export function createGitHubProjectsWatcher(
       for (const p of missing) {
         if (disposed) break;
         let resolvedWatchers: number | null = null;
-        try {
+        if (import.meta.env.DEV) try {
           const proxyRes = await fetch(`/__og?repo=${encodeURIComponent(p.fullName)}`, {
             signal: AbortSignal.timeout(4500),
           });
