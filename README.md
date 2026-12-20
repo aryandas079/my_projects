@@ -1,6 +1,6 @@
 # Aryan Das · Projects
 
-[Explore the portfolio](https://aryandas079.github.io/Haze_website/) · [Browse projects](https://aryandas079.github.io/Haze_website/#projects) · [Deployment history](https://github.com/aryandas079/Haze_website/actions/workflows/pages.yml)
+[Explore the portfolio](https://aryandas079.github.io/my_projects/) · [Browse projects](https://aryandas079.github.io/my_projects/#projects) · [Deployment history](https://github.com/aryandas079/my_projects/actions/workflows/pages.yml)
 
 A portfolio that turns a hand-drawn launchpad into a tour of public GitHub projects. Scroll to launch the cursor, follow it into orbit, then select a planet to inspect its project. Switch to **Project view** for a compact deck of the same repositories.
 

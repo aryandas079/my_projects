@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  PAGES_BASE: /Haze_website/
+  PAGES_BASE: /my_projects/
   ASTRO_TELEMETRY_DISABLED: 1
 
 jobs:
